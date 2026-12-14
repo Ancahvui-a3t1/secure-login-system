@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Dashboard</h1>
+
+    <h2>Welcome, {{ username }}!</h2>
+
+    <p>You have successfully logged in.</p>
+
+    <p>Your account is protected by:</p>
+
+    <ul>
+        <li>Bcrypt password hashing</li>
+        <li>Session management</li>
+        <li>Input validation</li>
+        <li>SQL injection protection</li>
+        <li>CSRF protection</li>
+    </ul>
+
+    <form action="{{ url_for('logout') }}" method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <button type="submit">Logout</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
